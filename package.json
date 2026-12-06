@@ -1,0 +1,24 @@
+{
+  "name": "bambu-lab-monitor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monitors Bambu Lab printers through Bambu Cloud MQTT and alerts in Telegram",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create bambu-monitor",
+    "db:migrate": "wrangler d1 migrations apply bambu-monitor --remote",
+    "db:migrate:local": "wrangler d1 migrations apply bambu-monitor --local",
+    "login": "node scripts/bambu-login.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.50.0"
+  }
+}
