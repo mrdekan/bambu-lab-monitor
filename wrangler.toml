@@ -1,0 +1,33 @@
+name = "bambu-lab-monitor"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+
+# Every minute. Reminders go out every REMIND_EVERY_MINUTES (5) on top of that.
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bambu-monitor"
+database_id = "PASTE_DATABASE_ID_HERE" # from `npm run db:create`
+migrations_dir = "migrations"
+
+[observability]
+enabled = true
+
+# Non-secret settings. Secrets (BAMBU_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET)
+# are set with `wrangler secret put NAME`, never here.
+[vars]
+BAMBU_REGION = "global"          # "global" or "china"
+BAMBU_USER_ID = ""               # numeric uid from `npm run login`
+PRINTERS = ""                    # "SERIAL:Name", several separated by commas
+TELEGRAM_CHAT_ID = ""
+TIMEZONE = "Europe/Kyiv"
+REMIND_EVERY_MINUTES = "5"
+STUCK_AFTER_MINUTES = "30"
+OFFLINE_AFTER_MINUTES = "10"
+NEVER_SEEN_AFTER_MINUTES = "60"
+MQTT_DOWN_ALERT_AFTER_FAILURES = "5"
+PUSHALL_EVERY_MINUTES = "5"
+LISTEN_SECONDS = "15"
+NOTIFY_PRINT_EVENTS = "true"
